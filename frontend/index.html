@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trauma Digital Twin - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/main.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">Trauma Digital Twin</span>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="jumbotron text-center p-5 bg-light border rounded">
+                    <h1 class="display-4">Trauma Digital Twin</h1>
+                    <p class="lead">AI-powered trauma injury prediction and treatment recommendation system</p>
+                    <hr class="my-4">
+                    <p>Model trauma injuries, predict tissue damage, and receive evidence-based treatment recommendations</p>
+                    <a class="btn btn-primary btn-lg m-2" href="/static/patient-form.html" role="button">
+                        New Patient Analysis
+                    </a>
+                    <a class="btn btn-secondary btn-lg m-2" href="/docs" role="button">
+                        API Documentation
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">50 Parameters</h5>
+                        <p class="card-text">Comprehensive patient data including anthropometric, physiological, anatomical measurements, and trauma impact parameters.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">AI-Powered Analysis</h5>
+                        <p class="card-text">Advanced LLM (Claude/GPT) integration for medical reasoning, injury prediction, and treatment recommendations.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Evidence-Based</h5>
+                        <p class="card-text">Predictions based on biomechanical thresholds, AIS severity scoring, and medical literature.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Features</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Injury Severity Score (ISS) calculation</li>
+                            <li>Survival probability estimation</li>
+                            <li>Detailed injury predictions by body region (AIS 1-6 severity)</li>
+                            <li>Physiological dynamics over time (HR, BP, SpO2, hemoglobin)</li>
+                            <li>Complication risk assessment (shock, bleeding, respiratory failure)</li>
+                            <li>Prioritized treatment recommendations (IMMEDIATE → ROUTINE)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4 mb-5">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Quick Links</h5>
+                    </div>
+                    <div class="card-body">
+                        <a href="/static/patient-form.html" class="btn btn-outline-primary m-1">Patient Data Entry</a>
+                        <a href="/docs" class="btn btn-outline-secondary m-1">API Documentation</a>
+                        <a href="/health" class="btn btn-outline-success m-1" target="_blank">Health Check</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <p class="mb-0">Trauma Digital Twin v1.0.0 | Educational & Research Use Only</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

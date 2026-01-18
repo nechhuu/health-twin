@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Data Entry - Trauma Digital Twin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/main.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">Trauma Digital Twin - Patient Data Entry</span>
+            <a href="/static/index.html" class="btn btn-outline-light">Dashboard</a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title">Patient Information</h2>
+
+                <!-- Patient ID Section -->
+                <div class="mb-4">
+                    <label for="patientId" class="form-label">Patient ID</label>
+                    <input type="text" class="form-control" id="patientId" placeholder="Enter patient ID" required>
+                    <button type="button" class="btn btn-primary mt-2" onclick="createPatient()">Create Patient</button>
+                    <span id="patientStatus" class="ms-2"></span>
+                </div>
+
+                <!-- Tabs for 5 categories -->
+                <ul class="nav nav-tabs" id="measurementTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="tab1" data-bs-toggle="tab" data-bs-target="#anthropometric" type="button">
+                            1. Anthropometric
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="tab2" data-bs-toggle="tab" data-bs-target="#physiological" type="button">
+                            2. Physiological
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="tab3" data-bs-toggle="tab" data-bs-target="#anatomical" type="button">
+                            3. Anatomical
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="tab4" data-bs-toggle="tab" data-bs-target="#impact" type="button">
+                            4. Trauma Impact
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="tab5" data-bs-toggle="tab" data-bs-target="#complications" type="button">
+                            5. Complications
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="tab-content mt-3" id="measurementTabContent">
+                    <!-- Tab 1: Anthropometric (10 fields) -->
+                    <div class="tab-pane fade show active" id="anthropometric" role="tabpanel">
+                        <h4>Anthropometric Measurements</h4>
+                        <form id="anthropometricForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Age (years)</label>
+                                    <input type="number" class="form-control" name="age" min="0" max="120" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Sex</label>
+                                    <select class="form-select" name="sex" required>
+                                        <option value="">Select...</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Height (cm)</label>
+                                    <input type="number" class="form-control" name="height" step="0.1" min="0" max="300" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Weight (kg)</label>
+                                    <input type="number" class="form-control" name="weight" step="0.1" min="0" max="500" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">BMI (kg/m²)</label>
+                                    <input type="number" class="form-control" name="bmi" step="0.1" min="10" max="100">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Limb Length (cm)</label>
+                                    <input type="number" class="form-control" name="limb_length" step="0.1" min="0" max="200" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Chest Circumference (cm)</label>
+                                    <input type="number" class="form-control" name="chest_circumference" step="0.1" min="0" max="300" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Abdominal Circumference (cm)</label>
+                                    <input type="number" class="form-control" name="abdominal_circumference" step="0.1" min="0" max="300" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Lung Volume (L)</label>
+                                    <input type="number" class="form-control" name="lung_volume" step="0.1" min="0" max="10" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Bone Density (g/cm²)</label>
+                                    <input type="number" class="form-control" name="bone_density" step="0.01" min="0" max="5" required>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-success" onclick="submitAnthropometric()">Save & Continue</button>
+                        </form>
+                    </div>
+
+                    <!-- Tab 2: Physiological (10 fields) -->
+                    <div class="tab-pane fade" id="physiological" role="tabpanel">
+                        <h4>Physiological Measurements</h4>
+                        <form id="physiologicalForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Heart Rate (bpm)</label>
+                                    <input type="number" class="form-control" name="heart_rate" min="20" max="300" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Systolic BP (mmHg)</label>
+                                    <input type="number" class="form-control" name="bp_systolic" min="50" max="300" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Diastolic BP (mmHg)</label>
+                                    <input type="number" class="form-control" name="bp_diastolic" min="30" max="200" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">MAP (mmHg)</label>
+                                    <input type="number" class="form-control" name="map" step="0.1" min="40" max="200">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Respiratory Rate (breaths/min)</label>
+                                    <input type="number" class="form-control" name="respiratory_rate" min="5" max="60" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">SpO2 (%)</label>
+                                    <input type="number" class="form-control" name="spo2" step="0.1" min="50" max="100" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Temperature (°C)</label>
+                                    <input type="number" class="form-control" name="temperature" step="0.1" min="30" max="45" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Blood pH</label>
+                                    <input type="number" class="form-control" name="blood_ph" step="0.01" min="6.8" max="7.8" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Hemoglobin (g/dL)</label>
+                                    <input type="number" class="form-control" name="hemoglobin" step="0.1" min="5" max="25" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Glucose (mg/dL)</label>
+                                    <input type="number" class="form-control" name="glucose" step="0.1" min="20" max="600" required>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-success" onclick="submitPhysiological()">Save & Continue</button>
+                        </form>
+                    </div>
+
+                    <!-- Tab 3: Anatomical (10 fields) -->
+                    <div class="tab-pane fade" id="anatomical" role="tabpanel">
+                        <h4>Anatomical Measurements</h4>
+                        <form id="anatomicalForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Liver Size (cm)</label>
+                                    <input type="number" class="form-control" name="liver_size" step="0.1" min="0" max="30" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Spleen Size (cm)</label>
+                                    <input type="number" class="form-control" name="spleen_size" step="0.1" min="0" max="20" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Kidney Size (cm)</label>
+                                    <input type="number" class="form-control" name="kidney_size" step="0.1" min="0" max="20" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Heart Size (cm)</label>
+                                    <input type="number" class="form-control" name="heart_size" step="0.1" min="0" max="30" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Lung Size (cm)</label>
+                                    <input type="number" class="form-control" name="lung_size" step="0.1" min="0" max="50" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Bone Thickness (mm)</label>
+                                    <input type="number" class="form-control" name="bone_thickness" step="0.1" min="0" max="50" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Muscle Mass (kg)</label>
+                                    <input type="number" class="form-control" name="muscle_mass" step="0.1" min="0" max="100" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Joint Strength (units)</label>
+                                    <input type="number" class="form-control" name="joint_strength" step="0.1" min="0" max="100" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Brain Volume (cm³)</label>
+                                    <input type="number" class="form-control" name="brain_volume" step="1" min="0" max="2000" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Skull Thickness (mm)</label>
+                                    <input type="number" class="form-control" name="skull_thickness" step="0.1" min="0" max="30" required>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-success" onclick="submitAnatomical()">Save & Continue</button>
+                        </form>
+                    </div>
+
+                    <!-- Tab 4: Trauma Impact (10 fields) -->
+                    <div class="tab-pane fade" id="impact" role="tabpanel">
+                        <h4>Trauma Impact Parameters</h4>
+                        <div class="mb-3">
+                            <label class="form-label">Trauma Scenario Type</label>
+                            <input type="text" class="form-control" id="scenarioType" placeholder="e.g., Vehicle Collision, Fall, Blunt Trauma">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Scenario Description</label>
+                            <textarea class="form-control" id="scenarioDescription" rows="2"></textarea>
+                        </div>
+                        <form id="impactForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Force (N)</label>
+                                    <input type="number" class="form-control" name="force" step="0.1" min="0" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Direction</label>
+                                    <select class="form-select" name="direction" required>
+                                        <option value="">Select...</option>
+                                        <option value="frontal">Frontal</option>
+                                        <option value="lateral">Lateral</option>
+                                        <option value="posterior">Posterior</option>
+                                        <option value="superior">Superior</option>
+                                        <option value="inferior">Inferior</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Application Point</label>
+                                    <select class="form-select" name="application_point" required>
+                                        <option value="">Select...</option>
+                                        <option value="head">Head</option>
+                                        <option value="neck">Neck</option>
+                                        <option value="chest">Chest</option>
+                                        <option value="abdomen">Abdomen</option>
+                                        <option value="pelvis">Pelvis</option>
+                                        <option value="upper_extremity">Upper Extremity</option>
+                                        <option value="lower_extremity">Lower Extremity</option>
+                                        <option value="spine">Spine</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Object Mass (kg)</label>
+                                    <input type="number" class="form-control" name="object_mass" step="0.1" min="0" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Velocity (m/s)</label>
+                                    <input type="number" class="form-control" name="velocity" step="0.1" min="0" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Collision Angle (degrees)</label>
+                                    <input type="number" class="form-control" name="collision_angle" step="1" min="0" max="180" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Contact Area (cm²)</label>
+                                    <input type="number" class="form-control" name="contact_area" step="0.1" min="0" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Surface Type</label>
+                                    <select class="form-select" name="surface_type" required>
+                                        <option value="">Select...</option>
+                                        <option value="hard">Hard (concrete, steel)</option>
+                                        <option value="medium">Medium (wood, plastic)</option>
+                                        <option value="soft">Soft (padding, cushion)</option>
+                                        <option value="sharp">Sharp (penetrating)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Friction Coefficient</label>
+                                    <input type="number" class="form-control" name="friction_coefficient" step="0.01" min="0" max="2" value="0.5">
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-success" onclick="submitImpact()">Save & Continue</button>
+                        </form>
+                    </div>
+
+                    <!-- Tab 5: Complications (10 fields) -->
+                    <div class="tab-pane fade" id="complications" role="tabpanel">
+                        <h4>Complications & Medications</h4>
+                        <form id="complicationsForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Pain Level (0-10)</label>
+                                    <input type="number" class="form-control" name="pain_level" min="0" max="10" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Shock Risk (0-1)</label>
+                                    <input type="number" class="form-control" name="shock_risk" step="0.01" min="0" max="1" value="0">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Bleeding Probability (0-1)</label>
+                                    <input type="number" class="form-control" name="bleeding_probability" step="0.01" min="0" max="1" value="0">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Organ Compression Risk (0-1)</label>
+                                    <input type="number" class="form-control" name="organ_compression_risk" step="0.01" min="0" max="1" value="0">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Cardiac Arrest Risk (0-1)</label>
+                                    <input type="number" class="form-control" name="cardiac_arrest_risk" step="0.01" min="0" max="1" value="0">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Respiratory Failure Risk (0-1)</label>
+                                    <input type="number" class="form-control" name="respiratory_failure_risk" step="0.01" min="0" max="1" value="0">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Anesthetic Concentration (mg/dL)</label>
+                                    <input type="number" class="form-control" name="anesthetic_concentration" step="0.1" min="0" value="0">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Opioid Concentration (mg/dL)</label>
+                                    <input type="number" class="form-control" name="opioid_concentration" step="0.1" min="0" value="0">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Anticoagulant Concentration (mg/dL)</label>
+                                    <input type="number" class="form-control" name="anticoagulant_concentration" step="0.1" min="0" value="0">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Antibiotic Concentration (mg/dL)</label>
+                                    <input type="number" class="form-control" name="antibiotic_concentration" step="0.1" min="0" value="0">
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-success" onclick="submitComplications()">Save & Continue</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Final Action Section -->
+                <div class="mt-4 p-3 bg-light border rounded">
+                    <h4>Run Analysis</h4>
+                    <p>All data has been entered. Click below to run the trauma analysis.</p>
+                    <button type="button" class="btn btn-primary btn-lg" onclick="runAnalysis()">Run Trauma Analysis</button>
+                    <div id="analysisStatus" class="mt-2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/forms.js"></script>
+</body>
+</html>
